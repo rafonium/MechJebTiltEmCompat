@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>MechJebTiltEmCompat</AssemblyName>
+    <RootNamespace>MechJebTiltEmCompat</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- MechJeb2, MechJebLib, and TiltEm target net48; Mono in KSP 1.12.5 runs both net472/net48 seamlessly -->
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+
+    <!-- Core KSP + Harmony 2.2.1 + MechJeb2 (all Private=false) -->
+    <KspUseCore>true</KspUseCore>
+    <KspUseHarmony>true</KspUseHarmony>
+    <KspUseMechJeb>true</KspUseMechJeb>
+    <KspDevVerifyOutput>true</KspDevVerifyOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="MechJebLib">
+      <HintPath>$(KspGameDataDir)MechJeb2\Plugins\MechJebLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MechJebLibBindings">
+      <HintPath>$(KspGameDataDir)MechJeb2\Plugins\MechJebLibBindings.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TiltEm">
+      <HintPath>$(KspGameDataDir)TiltEm\Plugins\TiltEm.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
